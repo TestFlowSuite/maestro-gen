@@ -1,0 +1,69 @@
+name: 'Maestro-Gen: Android E2E Test Generator'
+description: 'Auto-generate Maestro E2E tests from git diffs using LLMs'
+author: 'maestro-gen'
+
+inputs:
+  provider:
+    description: 'LLM provider (anthropic, openai, custom)'
+    required: false
+    default: 'anthropic'
+  model:
+    description: 'LLM model name'
+    required: false
+  api_key:
+    description: 'LLM API key'
+    required: true
+  base_url:
+    description: 'Custom LLM base URL (required for custom provider)'
+    required: false
+  base_ref:
+    description: 'Base git ref for diff comparison'
+    required: false
+    default: '${{ github.event.pull_request.base.sha || ''HEAD~1'' }}'
+  head_ref:
+    description: 'Head git ref for diff comparison'
+    required: false
+    default: '${{ github.event.pull_request.head.sha || ''HEAD'' }}'
+  output_dir:
+    description: 'Output directory for generated tests'
+    required: false
+    default: '.maestro/tests/generated'
+  delivery:
+    description: 'Delivery mode (local, commit, pr)'
+    required: false
+    default: 'commit'
+  max_tests:
+    description: 'Maximum number of tests to generate'
+    required: false
+    default: '10'
+  app_id:
+    description: 'Android app package name (auto-detected if not set)'
+    required: false
+  accessibility_checks:
+    description: 'Inject accessibility assertions'
+    required: false
+    default: 'true'
+  screenshots:
+    description: 'Inject screenshot capture steps'
+    required: false
+    default: 'true'
+
+outputs:
+  tests_generated:
+    description: 'Number of tests generated'
+  files_written:
+    description: 'List of files written'
+  pr_url:
+    description: 'PR URL if delivery mode is pr'
+  token_usage:
+    description: 'Total tokens used'
+  estimated_cost:
+    description: 'Estimated LLM cost in USD'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
