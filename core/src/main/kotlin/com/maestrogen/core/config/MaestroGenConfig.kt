@@ -9,6 +9,7 @@ data class MaestroGenConfig(
     val model: String? = null,
     @SerialName("api_key") val apiKey: String? = null,
     @SerialName("base_url") val baseUrl: String? = null,
+    @SerialName("api_version") val apiVersion: String? = null,
 
     @SerialName("base_ref") val baseRef: String = "HEAD~1",
     @SerialName("head_ref") val headRef: String = "HEAD",
@@ -38,6 +39,7 @@ data class MaestroGenConfig(
         get() = model ?: when (provider) {
             LlmProviderType.ANTHROPIC -> "claude-sonnet-4-20250514"
             LlmProviderType.OPENAI -> "gpt-4o"
+            LlmProviderType.AZURE -> "gpt-4o"
             LlmProviderType.CUSTOM -> "gpt-4o"
         }
 
@@ -45,6 +47,9 @@ data class MaestroGenConfig(
         val errors = mutableListOf<String>()
         if (apiKey.isNullOrBlank()) {
             errors.add("API key is required (set via --api-key, MAESTRO_GEN_API_KEY, or config file)")
+        }
+        if (provider == LlmProviderType.AZURE && baseUrl.isNullOrBlank()) {
+            errors.add("Base URL is required for Azure provider (your Azure OpenAI endpoint)")
         }
         if (provider == LlmProviderType.CUSTOM && baseUrl.isNullOrBlank()) {
             errors.add("Base URL is required for custom LLM provider")
@@ -63,6 +68,7 @@ data class MaestroGenConfig(
 enum class LlmProviderType {
     @SerialName("anthropic") ANTHROPIC,
     @SerialName("openai") OPENAI,
+    @SerialName("azure") AZURE,
     @SerialName("custom") CUSTOM
 }
 

@@ -48,6 +48,7 @@ object ConfigLoader {
             "MAESTRO_GEN_MODEL" to "model",
             "MAESTRO_GEN_API_KEY" to "api_key",
             "MAESTRO_GEN_BASE_URL" to "base_url",
+            "MAESTRO_GEN_API_VERSION" to "api_version",
             "MAESTRO_GEN_BASE_REF" to "base_ref",
             "MAESTRO_GEN_HEAD_REF" to "head_ref",
             "MAESTRO_GEN_OUTPUT_DIR" to "output_dir",
@@ -61,6 +62,7 @@ object ConfigLoader {
             "INPUT_MODEL" to "model",
             "INPUT_API_KEY" to "api_key",
             "INPUT_BASE_URL" to "base_url",
+            "INPUT_API_VERSION" to "api_version",
             "INPUT_BASE_REF" to "base_ref",
             "INPUT_HEAD_REF" to "head_ref",
             "INPUT_OUTPUT_DIR" to "output_dir",
@@ -90,6 +92,7 @@ object ConfigLoader {
             model = merged["model"] ?: base.model,
             apiKey = merged["api_key"] ?: base.apiKey,
             baseUrl = merged["base_url"] ?: base.baseUrl,
+            apiVersion = merged["api_version"] ?: base.apiVersion,
             baseRef = merged["base_ref"] ?: base.baseRef,
             headRef = merged["head_ref"] ?: base.headRef,
             repoPath = merged["repo_path"] ?: base.repoPath,
@@ -114,6 +117,7 @@ object ConfigLoader {
     private fun parseProvider(value: String): LlmProviderType = when (value.lowercase()) {
         "anthropic" -> LlmProviderType.ANTHROPIC
         "openai" -> LlmProviderType.OPENAI
+        "azure" -> LlmProviderType.AZURE
         "custom" -> LlmProviderType.CUSTOM
         else -> throw MaestroGenException.ConfigurationError("Unknown provider: $value")
     }

@@ -21,6 +21,7 @@ class GenerateCommand : CliktCommand(name = "generate") {
     private val model by option("--model")
     private val apiKey by option("--api-key", envvar = "MAESTRO_GEN_API_KEY")
     private val baseUrl by option("--base-url")
+    private val apiVersion by option("--api-version")
     private val baseRef by option("--base").default("HEAD~1")
     private val headRef by option("--head").default("HEAD")
     private val repoPath by option("--repo").default(".")
@@ -40,6 +41,7 @@ class GenerateCommand : CliktCommand(name = "generate") {
                 model?.let { put("model", it) }
                 apiKey?.let { put("api_key", it) }
                 baseUrl?.let { put("base_url", it) }
+                apiVersion?.let { put("api_version", it) }
                 put("base_ref", baseRef)
                 put("head_ref", headRef)
                 put("repo_path", repoPath)
